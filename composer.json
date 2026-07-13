@@ -1,0 +1,16 @@
+{
+  "name": "seo-audit-marketing-bureau",
+  "description": "SEO Audit Tool - Next.js Application (NOT a Laravel/PHP project)",
+  "type": "application",
+  "require": {},
+  "scripts": {
+    "post-install-cmd": [
+      "@php -r \"echo 'This is a Next.js project, not Laravel. Use npm instead of composer.';\"",
+      "@php -r \"exit(0);\""
+    ]
+  },
+  "config": {
+    "vendor-dir": ".composer-vendor",
+    "bin-dir": ".composer-bin"
+  }
+}

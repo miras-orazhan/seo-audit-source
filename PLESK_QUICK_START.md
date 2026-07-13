@@ -26,10 +26,14 @@ https://srv-plesk19.ps.kz:8443/
 
 **Этот репозиторий — это Next.js приложение, не Laravel!**
 
+Репозиторий содержит специальный `composer.json` для совместимости с Plesk.
+
 В **Hosting Settings** найти и **ОТКЛЮЧИТЬ**:
 - ❌ Composer auto-deploy
 - ❌ Laravel deployment
 - ❌ PHP автозагрузка (если не нужна)
+
+**ИЛИ** просто убедитесь что Node.js включен — должно сработать.
 
 ### 4. Добавить переменные окружения
 В **Node.js** → **Environment Variables** добавить:

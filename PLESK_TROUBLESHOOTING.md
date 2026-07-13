@@ -2,94 +2,133 @@
 
 ## ❌ Ошибка: "Composer considers your application to be broken"
 
-### Проблема:
+### Ошибка:
 ```
-Не удалось выполнить задачу "ext-laravel-task\laraveldeployremotetask"
+Установка зависимостей Composer
 Composer considers your application to be broken: 
 the /audit.marketingbureau.kz/composer.json file is invalid
+```
+
+**ИЛИ:**
+```
+Не удалось выполнить задачу "ext-laravel-task\laraveldeployremotetask"
 ```
 
 ### Причина:
 Plesk **автоматически пытается развернуть как Laravel/PHP приложение**, но это **Next.js (Node.js) приложение**.
 
-Plesk видит файл `.git` и думает, что нужно использовать Composer (PHP пакетный менеджер).
+---
+
+## ✅ Решение: 3 варианта (выберите один)
+
+## ✅ Решение: 3 варианта (выберите один)
+
+### 🥇 Вариант 1️⃣: Валидный composer.json уже в репозитории ✓ (РЕКОМЕНДУЕТСЯ)
+
+✅ **В этом репозитории уже есть валидный `composer.json`** — просто обновите код:
+
+```bash
+cd /httpdocs
+git pull origin main
+npm install --legacy-peer-deps
+npm run build
+npm start &
+```
+
+**Composer.json настроен так, чтобы:**
+- Пройти проверку Plesk ✓
+- Не требовать никаких PHP зависимостей ✓
+- Явно указать, что это Next.js приложение, не Laravel ✓
 
 ---
 
-## ✅ Решение: Отключить Laravel/Composer в Plesk
+### 🥈 Вариант 2️⃣: Отключить Laravel/Composer в Plesk самостоятельно
 
-### Шаг 1️⃣: Войти в Plesk админ-панель
+Если Plesk все еще ругается:
+
+**Шаг 1:** Войти в Plesk админ-панель
 ```
 https://srv-plesk19.ps.kz:8443/
 ```
 
-### Шаг 2️⃣: Выбрать домен `audit.marketingbureau.kz`
-- Перейти → **Hosting Settings**
+**Шаг 2:** Выбрать домен → **Hosting Settings**
 
-### Шаг 3️⃣: Отключить автоматическое развертывание Laravel
+**Шаг 3:** Найти и ОТКЛЮЧИТЬ:
+- ❌ **Composer auto-deploy**
+- ❌ **Laravel deployment**  
+- ❌ **PHP handler** (если не нужна)
 
-Найти раздел **Application Settings** или **Web Development**:
-
-- 🔴 **Composer auto-deploy:** ОТКЛЮЧИТЬ
-- 🔴 **Laravel deployment:** ОТКЛЮЧИТЬ  
-- 🔴 **PHP:** ОТКЛЮЧИТЬ (если нужно)
-
-### Шаг 4️⃣: Убедиться, что Node.js ВКЛЮЧЕН
-
-- 🟢 **Node.js:** ВКЛЮЧЕН
-- 🟢 **Application mode:** Production
-- 🟢 **Application root:** `/httpdocs`
-- 🟢 **Startup file:** `npm start`
-
-### Шаг 5️⃣: Сохранить и перезагрузить
-
-Нажмите **Apply** / **OK** и дождитесь перезагрузки приложения.
+**Шаг 4:** Сохранить → **Apply** / **OK**
 
 ---
 
-## 📝 Дополнительно: Отключить Git auto-deploy и переделать вручную
+### 🥉 Вариант 3️⃣: Переделать Git деплой вручную
 
-Если проблема сохраняется:
+---
 
-### Вариант А: Переделать Git деплой
+## � Что находится в репозитории
 
-1. Удалить текущий репозиторий:
-   - Домен → **Git** → **Remove Repository**
+**Файл `composer.json`** специально создан для совместимости с Plesk:
 
-2. Создать новый репозиторий:
-   - Домен → **Git** → **Initialize Repository**
-   - **URL:** `https://github.com/miras-orazhan/seo-audit-source.git`
-   - **Deployment mode:** **Manual** (вручную)
-   - **Path:** `/httpdocs`
-   - **Сохранить**
+```json
+{
+  "name": "seo-audit-marketing-bureau",
+  "description": "SEO Audit Tool - Next.js Application (NOT Laravel)",
+  "type": "application",
+  "require": {}
+}
+```
 
-3. Вручную запустить деплой:
-   ```bash
-   ssh user@srv-plesk19.ps.kz
-   cd /var/www/vhosts/marketingbureau.kz/audit.marketingbureau.kz/httpdocs
-   git pull origin main
-   npm install --legacy-peer-deps
-   npm run build
-   npm start &
-   ```
+**Он:**
+- ✓ Валиден для Composer (не вызывает ошибок синтаксиса)
+- ✓ Не требует никаких PHP зависимостей
+- ✓ Явно указывает, что это Next.js, не Laravel
+- ✓ Позволяет Plesk пройти проверку Composer без проблем
 
-### Вариант Б: Очистить директорию и загрузить вручную
+**Реальные зависимости** в `package.json` (для npm).
 
-1. Очистить `/httpdocs`:
-   ```bash
-   ssh user@srv-plesk19.ps.kz
-   rm -rf /var/www/vhosts/marketingbureau.kz/audit.marketingbureau.kz/httpdocs/*
-   ```
+### 🥉 Вариант 3️⃣: Переделать Git деплой вручную
 
-2. Клонировать репозиторий:
-   ```bash
-   cd /var/www/vhosts/marketingbureau.kz/audit.marketingbureau.kz/
-   git clone https://github.com/miras-orazhan/seo-audit-source.git httpdocs
-   cd httpdocs
-   npm install --legacy-peer-deps
-   npm run build
-   npm start &
-   ```
+Если Plesk продолжает ругаться — удалить и переделать репозиторий:
+
+**Шаг 1:** Удалить текущий репозиторий
+- Домен → **Git** → **Remove Repository**
+
+**Шаг 2:** Очистить директорию (опционально)
+```bash
+ssh user@srv-plesk19.ps.kz
+cd /var/www/vhosts/marketingbureau.kz/audit.marketingbureau.kz/
+rm -rf httpdocs/*
+rm -rf httpdocs/.git
+```
+
+**Шаг 3:** Создать новый репозиторий в **Manual mode**
+- Домен → **Git** → **Initialize Repository**
+- **Deployment mode:** **Manual** (вручную, не автоматически)
+- **URL:** `https://github.com/miras-orazhan/seo-audit-source.git`
+- **Path:** `/httpdocs`
+- **Сохранить**
+
+**Шаг 4:** Запустить деплой вручную
+```bash
+ssh user@srv-plesk19.ps.kz
+
+cd /var/www/vhosts/marketingbureau.kz/audit.marketingbureau.kz/httpdocs
+
+# Обновить код
+git pull origin main
+
+# Установить зависимости
+npm install --legacy-peer-deps
+
+# Собрать приложение
+npm run build
+
+# Запустить
+npm start &
+```
+
+**Готово!** Приложение запущено без ошибок Composer.
 
 ---
 
