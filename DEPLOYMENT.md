@@ -124,19 +124,42 @@ location ~* \.(ico|png|jpg|jpeg|svg|webp|woff|woff2|ttf)$ {
 
 ---
 
-## Автоматический деплой
+## Автоматический деплой через GitHub Webhook
 
-После настройки Git в Plesk каждый `git push` в репозиторий GitHub автоматически:
+### Настройка GitHub Webhook
 
-1. Plesk получает уведомление от GitHub (webhook)
-2. Plesk делает `git pull` в `/httpdocs`
-3. Выполняются post-deployment команды (`deploy.sh`)
-4. Приложение пересобирается и перезапускается
+Каждый `git push` в GitHub автоматически запускает развертывание на Plesk:
 
-Для настройки webhook:
-1. Plesk → Git → ваш репозиторий → **Pull updates automatically** → ON
-2. Скопируйте webhook URL из Plesk
-3. В GitHub: репозиторий → Settings → Webhooks → Add webhook → вставьте URL
+#### 📋 Инструкции:
+
+1. **Откройте репозиторий GitHub** → `Settings` → `Webhooks`
+2. Нажмите **Add webhook**
+3. Заполните поля:
+   - **Payload URL:** `https://srv-plesk19.ps.kz:8443/modules/git/public/web-hook.php?uuid=22f5f09c-a143-80e4-1162-68d83dd7077c`
+   - **Content type:** `application/json`
+   - **Which events would you like to trigger this webhook?** → выберите **Push events**
+   - **Active** → включите ✓
+4. Нажмите **Add webhook**
+
+#### 🔄 Как это работает:
+
+```
+git push → GitHub → Webhook → Plesk
+         ↓
+    Plesk получает сигнал
+         ↓
+    Выполняет:
+    1. git pull (обновляет код)
+    2. npm install --legacy-peer-deps
+    3. npm run build
+    4. npm run start &
+         ↓
+    Приложение перезапускается
+```
+
+#### ✅ Проверка webhook:
+
+В GitHub → репозиторий → Settings → Webhooks → нажмите на webhook → вкладка **Recent Deliveries** должна показывать успешные запросы (статус `200`)
 
 ---
 
@@ -147,6 +170,46 @@ location ~* \.(ico|png|jpg|jpeg|svg|webp|woff|woff2|ttf)$ {
 ssh user@your-server-ip
 
 cd /var/www/vhosts/marketingbureau.kz/audit.marketingbureau.kz/httpdocs
+bash deploy.sh
+```
+
+---
+
+## ✅ Чек-лист готовности к развертыванию
+
+Перед развертыванием убедитесь:
+
+- [x] .env файл настроен с правильными переменными окружения
+- [x] Линтер проверен (нет ошибок)
+- [x] Deploy скрипт создан и готов (`deploy.sh`)
+- [ ] Исходный код приложения загружен (директория `app/` или `pages/`)
+- [ ] GitHub webhook настроен в репозитории
+- [ ] Plesk сервер подготовлен:
+  - [ ] Домен `audit.marketingbureau.kz` создан
+  - [ ] Node.js включен для домена (версия 20.x+)
+  - [ ] Git репозиторий клонирован в `/httpdocs`
+  - [ ] Переменные окружения добавлены в Node.js настройки
+  - [ ] Nginx конфигурация обновлена с proxy-настройками
+  - [ ] SSL сертификат (Let's Encrypt) активирован
+  - [ ] DNS записи добавлены (A запись на IP Plesk сервера)
+
+---
+
+## 🚀 Быстрый старт развертывания
+
+```bash
+# 1. Убедитесь, что в GitHub репозитории есть исходный код (app/ или pages/)
+git status
+
+# 2. Настройте GitHub webhook (см. раздел "Автоматический деплой")
+# https://github.com/miras-orazhan/seo-audit-source/settings/hooks
+
+# 3. После настройки — просто делайте git push, остальное сделает Plesk автоматически
+git push origin main
+
+# 4. Проверьте статус деплоя в GitHub webhook Recent Deliveries
+# или на сервере Plesk в логах Node.js приложения
+```
 
 # Получить обновления
 git pull origin main
