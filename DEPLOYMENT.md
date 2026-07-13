@@ -1,4 +1,22 @@
+# 🚀 Развертывание приложения
+
+## ⚡ РЕКОМЕНДУЕТСЯ: Vercel
+
+**Для Next.js приложений Vercel намного проще и лучше!**
+
+👉 **[VERCEL_QUICK_START.md](./VERCEL_QUICK_START.md)** — 5 минут (рекомендуется)
+
+👉 **[VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md)** — полный гайд
+
+👉 **[HOSTING_COMPARISON.md](./HOSTING_COMPARISON.md)** — Vercel vs Plesk
+
+---
+
 # Деплой на Plesk — audit.marketingbureau.kz
+
+## ⚠️ Альтернатива: Plesk (сложнее)
+
+Если вы хотите использовать Plesk вместо Vercel:
 
 ## Настройка Plesk для Next.js
 
