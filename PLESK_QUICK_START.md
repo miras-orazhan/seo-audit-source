@@ -22,6 +22,15 @@ https://srv-plesk19.ps.kz:8443/
   Startup file: npm start
   ```
 
+### 3.5. ⚠️ ВАЖНО: Отключить Laravel/Composer
+
+**Этот репозиторий — это Next.js приложение, не Laravel!**
+
+В **Hosting Settings** найти и **ОТКЛЮЧИТЬ**:
+- ❌ Composer auto-deploy
+- ❌ Laravel deployment
+- ❌ PHP автозагрузка (если не нужна)
+
 ### 4. Добавить переменные окружения
 В **Node.js** → **Environment Variables** добавить:
 ```
@@ -160,3 +169,18 @@ bash deploy.sh
 
 **Статус приложения:**
 - Plesk → домен → **Node.js** → смотреть статус и использование памяти
+
+---
+
+## ⚠️ Если что-то пошло не так
+
+Если получите ошибки развертывания:
+
+👉 **[Смотрите PLESK_TROUBLESHOOTING.md](./PLESK_TROUBLESHOOTING.md)**
+
+Там решения для самых частых проблем:
+- Composer error
+- Port already in use
+- npm install fails
+- 502 Bad Gateway
+- И другое...

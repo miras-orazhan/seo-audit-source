@@ -188,7 +188,11 @@ bash deploy.sh
 
 ---
 
-## ✅ Чек-лист готовности к развертыванию
+## ⚠️ Если возникли проблемы
+
+Если получите ошибку вроде **"Composer considers your application to be broken"**:
+
+👉 Смотрите: [PLESK_TROUBLESHOOTING.md](./PLESK_TROUBLESHOOTING.md)
 
 Перед развертыванием убедитесь:
 
