@@ -35,13 +35,48 @@ PORT=3000
 DATABASE_URL=file:/home/z/my-project/db/custom.db
 ```
 
-### 5. Настроить Git репозиторий
-- **Git** → **Initialize Repository** → **Automatically pull & deploy**
-  ```
-  Repository URL: https://github.com/miras-orazhan/seo-audit-source.git
-  Branch: main
-  Target: /httpdocs
-  ```
+### 5. Создать Git репозиторий в Plesk
+
+#### 5.1 Выберите расположение кода:
+- **Удаленный репозиторий** ← **ВЫ ЗДЕСЬ**
+  - GitHub, GitLab, Bitbucket или свой сервер
+- **Локальный репозиторий**
+  - Код на вашем компьютере (развертывание вручную)
+
+#### 5.2 Настройка репозитория:
+- Домен → **Git** → **Initialize Repository**
+- Заполните поля:
+
+| Поле | Значение |
+|------|----------|
+| **URL-адрес репозитория** | `https://github.com/miras-orazhan/seo-audit-source.git` |
+| **Имя репозитория** | `seo-audit` |
+| **Режим развертывания** | **Автоматически** ← выберите это |
+| **Путь сервера** | `/httpdocs` |
+| **Ветка** | `main` |
+
+#### 5.3 Включите дополнительные действия развертывания:
+✓ Включить **Custom deployment script**
+
+**Скрипт:**
+```bash
+#!/bin/bash
+set -e
+echo "[1/4] Installing dependencies..."
+npm install --legacy-peer-deps
+echo "[2/4] Building application..."
+npm run build
+echo "[3/4] Starting application..."
+npm start &
+echo "[4/4] Deployment complete!"
+```
+
+Или просто:
+```bash
+bash /httpdocs/deploy.sh
+```
+
+**Сохраните** → Plesk автоматически сделает `git clone`
 
 ### 6. Добавить Nginx конфигурацию
 В **Apache & nginx Settings** → **Additional nginx directives:**

@@ -24,10 +24,23 @@
 ### Шаг 3. Настроить Git-деплой в Plesk
 
 1. Plesk → **Git** (установите расширение Git, если нет)
-2. **Remote Git repository:** `https://github.com/ВАШ_ЛОГИН/seo-audit.git`
-3. **Deployment mode:** `Automatic` — файлы развернутся автоматически при push в репозиторий
-4. **Target directory:** `/httpdocs`
-5. Нажмите **OK** — Plesk клонирует репозиторий
+2. Выберите **Initialize Repository** для своего домена
+3. Укажите расположение кода:
+   - **Удаленный репозиторий** (рекомендуется) — GitHub, GitLab, Bitbucket
+   - **Локальный репозиторий** — код на вашем компьютере
+4. Заполните форму:
+   ```
+   URL-адрес репозитория:    https://github.com/miras-orazhan/seo-audit-source.git
+   Имя репозитория:          seo-audit
+   Режим развертывания:      Автоматически
+   Путь сервера:             /httpdocs
+   Ветка:                    main
+   ```
+5. **Сохраните** — Plesk клонирует репозиторий в `/httpdocs`
+
+#### Поддерживаемые протоколы:
+- HTTP(S) — `https://github.com/...`
+- SSH — `git@github.com:...` (требует настройки SSH ключей)
 
 ### Шаг 4. Настроить deploy-команды в Plesk Git
 
